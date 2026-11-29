@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-welcome"
+kind = "cli_tool"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-welcome"
+license = "GPL-3.0-or-later"
+description = "SigmaOS welcome/cheatsheet — shows the welcome screen once per user"
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["welcome_screen"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; marker-file once-per-user logic"
+next_milestone = "configurable cheatsheet sections"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]
