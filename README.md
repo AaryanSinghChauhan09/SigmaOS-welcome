@@ -22,5 +22,5 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 - [[SigmaOS-doctor]] - System diagnostics
 - [[SigmaOS-theme]] - Theming
-- [[SigmaOS-omarchy-menu]] - Application launcher
+- [[SigmaOS-menu]] - Application launcher
 - [[SigmaOS-ISO]] - The shipping Arch-based distribution image
