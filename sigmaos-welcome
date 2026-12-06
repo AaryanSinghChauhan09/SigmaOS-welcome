@@ -1,4 +1,5 @@
 #!/bin/bash
+set -u
 # sigmaos-welcome — show the SigmaOS welcome/cheatsheet once per user.
 # Safe to run any time; pass --force to show again.
 
