@@ -3,6 +3,12 @@ set -u
 # sigmaos-welcome — show the SigmaOS welcome/cheatsheet once per user.
 # Safe to run any time; pass --force to show again.
 
+case "${1:-}" in
+    ""|--force) ;;
+    -h|--help) sed -n '3,4p' "$0"; exit 0 ;;
+    *) echo "usage: sigmaos-welcome [--force]" >&2; exit 2 ;;
+esac
+
 WELCOME_FILE=/usr/share/sigmaos/welcome.txt
 MARKER="$HOME/.local/state/sigmaos-welcome-seen"
 
