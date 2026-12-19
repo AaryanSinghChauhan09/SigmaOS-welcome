@@ -1,6 +1,6 @@
 ---
 name: sigmaos-welcome-maintenance
-description: Maintain SigmaOS-welcome (sigmaos): SigmaOS welcome/cheatsheet — shows the welcome screen once per user
+description: "Maintain SigmaOS-welcome (sigmaos): SigmaOS welcome/cheatsheet — shows the welcome screen once per user"
 ---
 
 # SigmaOS-welcome Maintenance & Parity Skill
