@@ -1,0 +1,72 @@
+#!/usr/bin/env bash
+# build-deb.sh — pack sigmaos-welcome as a Debian binary .deb for the
+# SigmaOS trixie-sigmaos overlay (Architecture: all — pure bash + data).
+#
+# Usage: build-deb.sh [--output=DIR]
+# Version: SIGMAOS_DEB_VERSION, else COMPONENT.toml version + "-1".
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+OUT="${ROOT}/dist"
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --output=*) OUT="${1#--output=}" ;;
+        --output) shift; OUT="${1:?--output requires an argument}" ;;
+        -h|--help) echo "usage: build-deb.sh [--output=DIR]"; exit 0 ;;
+        *) echo "build-deb: unknown option: $1" >&2; exit 2 ;;
+    esac
+    shift
+done
+
+if [[ -n "${SIGMAOS_DEB_VERSION:-}" ]]; then
+    VERSION="$SIGMAOS_DEB_VERSION"
+else
+    BASE="$(awk -F'"' '/^version = /{print $2; exit}' COMPONENT.toml)"
+    [[ -n "$BASE" ]] || { echo "build-deb: no version in COMPONENT.toml" >&2; exit 1; }
+    VERSION="${BASE}-1"
+fi
+
+command -v dpkg-deb >/dev/null || { echo "build-deb: dpkg-deb not installed" >&2; exit 1; }
+[[ -f sigmaos-welcome ]] || { echo "build-deb: sigmaos-welcome script missing" >&2; exit 1; }
+
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+mkdir -p "${STAGE}/DEBIAN" \
+         "${STAGE}/usr/bin" \
+         "${STAGE}/usr/share/sigmaos" \
+         "${STAGE}/usr/share/doc/sigmaos-welcome"
+install -m 755 sigmaos-welcome "${STAGE}/usr/bin/sigmaos-welcome"
+if [[ -f data/welcome.txt ]]; then
+    install -m 644 data/welcome.txt "${STAGE}/usr/share/sigmaos/welcome.txt"
+fi
+
+cat > "${STAGE}/usr/share/doc/sigmaos-welcome/copyright" <<'EOF'
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: sigmaos-welcome
+Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Source: https://github.com/AaryanSinghChauhan09/SigmaOS-welcome
+
+Files: *
+Copyright: SigmaOS Contributors
+License: GPL-3.0-or-later
+EOF
+
+cat > "${STAGE}/DEBIAN/control" <<EOF
+Package: sigmaos-welcome
+Version: ${VERSION}
+Architecture: all
+Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
+Section: utils
+Priority: optional
+Depends: bash
+Description: SigmaOS welcome/cheatsheet
+ sigmaos-welcome shows the SigmaOS welcome screen once per user,
+ with release notes pointer, useful commands, and support info.
+EOF
+
+mkdir -p "$OUT"
+DEB="${OUT}/sigmaos-welcome_${VERSION}_all.deb"
+dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+echo "$DEB"
