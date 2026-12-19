@@ -29,6 +29,8 @@ grep -q 'usr/share/sigmaos/welcome.txt' <<<"$listing" \
     || { echo "FAIL: welcome.txt missing" >&2; exit 1; }
 grep -q 'usr/share/doc/sigmaos-welcome/copyright' <<<"$listing" \
     || { echo "FAIL: copyright missing" >&2; exit 1; }
+[ -f "$WORK/root/usr/share/doc/sigmaos-welcome/changelog.Debian.gz" ] \
+    || { echo "FAIL: changelog.Debian.gz missing" >&2; exit 1; }
 
 mkdir -p "${TMP}/x"
 dpkg-deb -x "$DEB" "${TMP}/x"

@@ -43,6 +43,14 @@ if [[ -f data/welcome.txt ]]; then
 fi
 
 cat > "${STAGE}/usr/share/doc/sigmaos-welcome/copyright" <<'EOF'
+
+# changelog.Debian.gz — Debian policy changelog for the overlay package.
+{
+    printf '%s (%s) trixie-sigmaos; urgency=medium\n\n' "sigmaos-welcome" "$VERSION"
+    printf '  * Initial SigmaOS overlay packaging.\n\n'
+    printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
+        "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
+} | gzip -n > "${STAGE}/usr/share/doc/sigmaos-welcome/changelog.Debian.gz"
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: sigmaos-welcome
 Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
