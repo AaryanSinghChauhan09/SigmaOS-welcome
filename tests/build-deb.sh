@@ -20,7 +20,9 @@ check_field() {
 check_field Package sigmaos-welcome
 check_field Architecture all
 check_field Section utils
-check_field Depends bash
+# bash is Essential:yes — the package must not declare a Depends on it.
+[ -z "$(dpkg-deb -f "$DEB" Depends)" ] \
+    || { echo "FAIL: unexpected Depends field" >&2; exit 1; }
 
 listing="$(dpkg-deb -c "$DEB")"
 grep -q 'usr/bin/sigmaos-welcome' <<<"$listing" \
@@ -29,7 +31,7 @@ grep -q 'usr/share/sigmaos/welcome.txt' <<<"$listing" \
     || { echo "FAIL: welcome.txt missing" >&2; exit 1; }
 grep -q 'usr/share/doc/sigmaos-welcome/copyright' <<<"$listing" \
     || { echo "FAIL: copyright missing" >&2; exit 1; }
-[ -f "$WORK/root/usr/share/doc/sigmaos-welcome/changelog.Debian.gz" ] \
+grep -q 'usr/share/doc/sigmaos-welcome/changelog.Debian.gz' <<<"$listing" \
     || { echo "FAIL: changelog.Debian.gz missing" >&2; exit 1; }
 
 mkdir -p "${TMP}/x"
