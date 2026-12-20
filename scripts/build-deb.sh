@@ -50,7 +50,7 @@ cat > "${STAGE}/usr/share/doc/sigmaos-welcome/copyright" <<'EOF'
     printf '  * Initial SigmaOS overlay packaging.\n\n'
     printf ' -- SigmaOS Contributors <sigmaos@users.noreply.github.com>  %s\n' \
         "$(date -u '+%a, %d %b %Y %H:%M:%S %z')"
-} | gzip -n > "${STAGE}/usr/share/doc/sigmaos-welcome/changelog.Debian.gz"
+} | gzip -9n > "${STAGE}/usr/share/doc/sigmaos-welcome/changelog.Debian.gz"
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: sigmaos-welcome
 Upstream-Contact: SigmaOS Contributors <sigmaos@users.noreply.github.com>
@@ -68,7 +68,6 @@ Architecture: all
 Maintainer: SigmaOS Contributors <sigmaos@users.noreply.github.com>
 Section: utils
 Priority: optional
-Depends: bash
 Description: SigmaOS welcome/cheatsheet
  sigmaos-welcome shows the SigmaOS welcome screen once per user,
  with release notes pointer, useful commands, and support info.
@@ -76,5 +75,5 @@ EOF
 
 mkdir -p "$OUT"
 DEB="${OUT}/sigmaos-welcome_${VERSION}_all.deb"
-dpkg-deb --build --root-owner-group "$STAGE" "$DEB" >/dev/null
+dpkg-deb --build -Zxz --root-owner-group "$STAGE" "$DEB" >/dev/null
 echo "$DEB"
