@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-welcome
 - **Description:** SigmaOS welcome/cheatsheet — shows the welcome screen once per user
-- **Implementation:** shell tool(s): `sigmaos-welcome`
+- **Implementation:** 4 shell script(s), ~262 LOC + shell tool(s): `sigmaos-welcome`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs(readme): convert wiki-style links to GitHub links; fix dead targets (2026-12-21)
+- **Last commit:** docs: describe both Arch and Debian base tracks (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status
