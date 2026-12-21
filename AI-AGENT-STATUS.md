@@ -8,7 +8,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-welcome
 - **Description:** SigmaOS welcome/cheatsheet — shows the welcome screen once per user
-- **Implementation:** Shell tool(s): sigmaos-welcome
+- **Implementation:** shell tool(s): `sigmaos-welcome`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs(wiki): Debian-track readiness pointer for agents (2026-12-20)
