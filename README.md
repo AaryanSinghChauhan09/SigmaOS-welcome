@@ -34,7 +34,7 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 ## See Also
 
-- [[SigmaOS-doctor]] - System diagnostics
-- [[SigmaOS-theme]] - Theming
-- [[SigmaOS-menu]] - Application launcher
-- [[SigmaOS-ISO]] - The shipping Arch-based distribution image
+- [SigmaOS-doctor](https://github.com/AaryanSinghChauhan09/SigmaOS-doctor) - System diagnostics
+- [SigmaOS-theme](https://github.com/AaryanSinghChauhan09/SigmaOS-theme) - Theming
+- [SigmaOS-menu](https://github.com/AaryanSinghChauhan09/SigmaOS-menu) - Application launcher
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) - The shipping Arch-based distribution image
