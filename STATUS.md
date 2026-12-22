@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  welcome_screen
+- Provides:  `welcome_screen`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
