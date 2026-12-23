@@ -3,7 +3,7 @@
 # ---
 
 [component]
-name = "sigmaos-welcome"
+name = "SigmaOS-welcome"
 kind = "cli_tool"
 version = "1.0.0"
 format = "source"
