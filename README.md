@@ -32,6 +32,12 @@ Publish via `SigmaOS-pkgs-deb/scripts/publish-deb.sh`.
 
 Part of the SigmaOS multi-repository component ecosystem.
 
+## What's next
+
+- Declared next milestone: configurable cheatsheet sections
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS-doctor](https://github.com/AaryanSinghChauhan09/SigmaOS-doctor) - System diagnostics
