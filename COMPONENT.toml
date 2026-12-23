@@ -8,6 +8,7 @@ kind = "cli_tool"
 version = "1.0.0"
 format = "source"
 id = "sigmaos-welcome"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "SigmaOS welcome/cheatsheet — shows the welcome screen once per user"
 
