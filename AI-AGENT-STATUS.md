@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-welcome
-- **Description:** Welcome/cheatsheet — shows the welcome screen once per user
-- **Implementation:** 4 shell script(s), ~262 LOC + shell tool(s): `sigmaos-welcome`
+- **Description:** SigmaOS welcome/cheatsheet — shows the welcome screen once per user
+- **Implementation:** 4 shell script(s), ~289 LOC + shell tool(s): `sigmaos-welcome`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** skills: add Kali Linux benchmarks to parity skill (2026-12-24)
-- **Working tree:** 4 uncommitted change(s)
+- **Last commit:** docs(wiki): add _Sidebar.md navigation generated from wiki pages (2027-01-01)
+- **Working tree:** clean
 
 ## Connection status
 
