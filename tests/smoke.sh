@@ -35,6 +35,16 @@ else
     FAIL=$((FAIL + 1))
 fi
 
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+tty_out=$(SIGMAOS_WELCOME_FILE="$ROOT/data/welcome.txt" SIGMAOS_WELCOME_MARKER="$TMP_DIR/seen" "$TOOL" --tty 2>&1)
+if [ "$?" -eq 0 ] && printf '%s' "$tty_out" | grep -q "SigmaOS" && [ -f "$TMP_DIR/seen" ]; then
+    echo "ok - --tty prints welcome text and records seen marker"
+else
+    echo "not ok - --tty output or marker missing"
+    FAIL=$((FAIL + 1))
+fi
+
 if [ "$FAIL" -eq 0 ]; then
     echo "PASS: all smoke tests passed"
 else
