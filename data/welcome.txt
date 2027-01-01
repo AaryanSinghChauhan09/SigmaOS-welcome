@@ -28,6 +28,8 @@ Useful Commands
 ================================================================================
 
   sigmaos-doctor            system diagnostics
+  sigmaos-timeshift create  create a system snapshot before major changes
+  sigmaos-mint-drivers      detect hardware and recommended drivers
   sigmaos-changelog list    release notes for components
   apt search sigmaos        find SigmaOS packages in the overlay
   dget -d <pkg>             fetch Debian source packages
