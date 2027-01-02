@@ -1,6 +1,7 @@
 ## SigmaOS-welcome
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-welcome — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-welcome — Regression Matrix
 - [SIGMAOS-WELCOME_Wiki](SIGMAOS-WELCOME_Wiki.md) — SigmaOS-SigmaOS-welcome Component Wiki
 - [welcome_Wiki](welcome_Wiki.md) — SigmaOS-welcome Component Wiki
