@@ -5,12 +5,14 @@ set -u
 
 FORCE=0
 TTY_MODE=0
+SHOW_DRIVERS=0
 for arg in "$@"; do
     case "$arg" in
         --force) FORCE=1 ;;
         --tty) TTY_MODE=1 ;;
-        -h|--help) sed -n '3,4p' "$0"; echo "Usage: sigmaos-welcome [--force] [--tty]"; exit 0 ;;
-        *) echo "usage: sigmaos-welcome [--force] [--tty]" >&2; exit 2 ;;
+        --drivers) SHOW_DRIVERS=1 ;;
+        -h|--help) sed -n '3,4p' "$0"; echo "Usage: sigmaos-welcome [--force] [--tty] [--drivers]"; exit 0 ;;
+        *) echo "usage: sigmaos-welcome [--force] [--tty] [--drivers]" >&2; exit 2 ;;
     esac
 done
 
@@ -19,15 +21,25 @@ MARKER="${SIGMAOS_WELCOME_MARKER:-$HOME/.local/state/sigmaos-welcome-seen}"
 
 [ -f "$WELCOME_FILE" ] || exit 0
 
-if [ "$FORCE" -ne 1 ] && [ "$TTY_MODE" -ne 1 ] && [ -f "$MARKER" ]; then
+if [ "$FORCE" -ne 1 ] && [ "$TTY_MODE" -ne 1 ] && [ "$SHOW_DRIVERS" -ne 1 ] && [ -f "$MARKER" ]; then
     exit 0
 fi
 
 mkdir -p "$(dirname "$MARKER")"
 touch "$MARKER"
 
-if [ "$TTY_MODE" -eq 1 ] || { [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; }; then
+print_welcome() {
     cat "$WELCOME_FILE"
+    if [ "$SHOW_DRIVERS" -eq 1 ] && command -v sigmaos-mint-drivers >/dev/null 2>&1; then
+        echo ""
+        echo "Recommended Drivers (dry-run)"
+        echo "================================================================================"
+        sigmaos-mint-drivers plan --dry-run 2>/dev/null || true
+    fi
+}
+
+if [ "$TTY_MODE" -eq 1 ] || [ "$SHOW_DRIVERS" -eq 1 ] || { [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; }; then
+    print_welcome
     exit 0
 fi
 

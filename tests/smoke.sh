@@ -45,6 +45,14 @@ else
     FAIL=$((FAIL + 1))
 fi
 
+drv_out=$(SIGMAOS_WELCOME_FILE="$ROOT/data/welcome.txt" SIGMAOS_WELCOME_MARKER="$TMP_DIR/seen2" "$TOOL" --drivers 2>&1)
+if [ "$?" -eq 0 ] && printf '%s' "$drv_out" | grep -q "SigmaOS"; then
+    echo "ok - --drivers exits 0 with welcome output"
+else
+    echo "not ok - --drivers failed"
+    FAIL=$((FAIL + 1))
+fi
+
 if [ "$FAIL" -eq 0 ]; then
     echo "PASS: all smoke tests passed"
 else
